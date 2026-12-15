@@ -20,7 +20,7 @@
           "label": "Desktop"
       }
   },
-  "postStartCommand": "/workspaces/${localWorkspaceFolderBasename}/.devcontainer/config.sh",
+  "postStartCommand": "${containerWorkspaceFolder}/.devcontainer/config.sh",
   "remoteEnv": {
     "USERNAME": "${localEnv:USERNAME}",
     "USERDNSDOMAIN": "${localEnv:USERDNSDOMAIN}",
@@ -30,6 +30,7 @@
     "VNC_RESOLUTION": "1280x720x24",
     "GZ_PARTITION": "bridge",
     "GZ_IP": "127.0.0.1",
-    "DISPLAY": ":2" // We set the built-in X11/vnc to use display 2 by default.
+    "QT_QPA_PLATFORM": "xcb",
+    "DISPLAY": ":4" // We set the built-in X11/vnc to use display 4 by default.
   }
 }
